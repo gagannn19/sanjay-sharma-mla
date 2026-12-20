@@ -1,0 +1,21 @@
+{
+  "name": "mla-site-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serves the MLA website and syncs Instagram/Facebook photos into the gallery",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --env-file-if-exists=../.env --watch src/index.js",
+    "sync": "node --env-file-if-exists=../.env scripts/sync-once.js"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.11.0",
+    "@google-cloud/storage": "^7.15.0",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.0"
+  }
+}
